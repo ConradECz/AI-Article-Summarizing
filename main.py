@@ -261,7 +261,32 @@ if __name__ == "__main__":
 
         prompt = build_paper_review_prompt(user_input)
         response = run_agent(prompt, history)
-        print("\nResponse:\n", response.content)
+            
+        # ✅ Pretty multiline print
+        print("\nFormatted Response:\n")
+
+        # Split on semicolons
+        fields = [f.strip() for f in response.content.split(";")]
+
+        # Optional labels (edit these to match your schema)
+        labels = [
+            "DOI",
+            "Goals of Study",
+            "Form & Function of Data",
+            "Preprocessing",
+            "Clustering",
+            "Validation",
+            "Paper Grade Summary",
+            "Evidence"
+        ]
+
+        # Print each field on a separate line
+        for i, field in enumerate(fields):
+            label = labels[i] if i < len(labels) else f"Field {i+1}"
+            print(f"{label}: {field}")
+
+        # Save unmodified string to file
         save_paper_review(user_input, response.content)
-        print("Saved to paper_reviews.txt\n")
+        print("\nSaved to paper_reviews.txt\n")
+
         history += [HumanMessage(content=prompt), response]
