@@ -6,11 +6,11 @@ from dotenv import load_dotenv
 import pandas as pd
 import requests
 
-# ✅ LangChain / LangGraph
+# LangChain / LangGraph
 from langchain_ollama import ChatOllama
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
 from langchain_core.tools import tool
-from langgraph.prebuilt import create_react_agent   # ✅ Correct import
+from langgraph.prebuilt import create_react_agent
 
 # =====================================================
 # Load environment variables
@@ -262,7 +262,7 @@ if __name__ == "__main__":
         prompt = build_paper_review_prompt(user_input)
         response = run_agent(prompt, history)
             
-        # ✅ Pretty multiline print
+        # Multiline print
         print("\nFormatted Response:\n")
 
         # Split on semicolons
